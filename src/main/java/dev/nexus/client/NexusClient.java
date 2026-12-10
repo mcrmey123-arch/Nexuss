@@ -5,7 +5,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
 /** Client entrypoint for NEXUS. */
@@ -27,9 +26,9 @@ public final class NexusClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openGui.consumeClick()) {
-                if (client.screen instanceof NexusScreen) {
+                if (client.gui.screen() instanceof NexusScreen) {
                     client.gui.setScreen(null);
-                } else if (client.screen == null) {
+                } else if (client.gui.screen() == null) {
                     client.gui.setScreen(new NexusScreen());
                 }
             }
