@@ -1,41 +1,36 @@
 package dev.nexus.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.resources.Identifier;
 
-/**
- * NEXUS client entrypoint.
- *
- * The Right Shift binding is reserved for the Click GUI. The first scaffold
- * intentionally reports the key press without opening a placeholder screen;
- * the GUI will be added once its 26.3 rendering API is verified.
- */
+/** Client entrypoint for NEXUS. */
 public final class NexusClient implements ClientModInitializer {
-    private static final String CATEGORY = "NEXUS";
+    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
+        Identifier.fromNamespaceAndPath("nexus", "main")
+    );
 
     @Override
     public void onInitializeClient() {
-        KeyMapping openGui = KeyBindingHelper.registerKeyBinding(
+        KeyMapping openGui = KeyBindingHelper.registerKeyMapping(
             new KeyMapping(
                 "key.nexus.open_gui",
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
-                KeyMapping.Category.MISC
+                InputConstants.Type.KEYSYM,
+                InputConstants.KEY_RSHIFT,
+                CATEGORY
             )
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openGui.consumeClick()) {
-                Minecraft minecraft = Minecraft.getInstance();
-                if (minecraft.player != null) {
-                    minecraft.player.displayClientMessage(
-                        Component.literal("NEXUS GUI is under construction."),
-                        true
-                    );
+                if (client.screen instanceof NexusScreen) {
+                    client.gui.setScreen(null);
+                } else if (client.screen == null) {
+                    client.gui.setScreen(new NexusScreen());
                 }
             }
         });
