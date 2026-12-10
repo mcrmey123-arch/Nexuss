@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 
 /**
  * First NEXUS Click GUI pass. Module rows are local UI toggles only;
- * feature behavior will be connected in later milestones.
+ * feature behavior is connected incrementally in later milestones.
  */
 public final class NexusScreen extends Screen {
     private static final String[] MODULES = {
@@ -30,6 +30,15 @@ public final class NexusScreen extends Screen {
 
     public NexusScreen() {
         super(Component.literal("NEXUS"));
+    }
+
+    public static boolean isModuleEnabled(String moduleName) {
+        for (int i = 0; i < MODULES.length; i++) {
+            if (MODULES[i].equals(moduleName)) {
+                return ENABLED[i];
+            }
+        }
+        return false;
     }
 
     @Override
