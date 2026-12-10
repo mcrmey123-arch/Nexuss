@@ -2,6 +2,7 @@ package dev.nexus.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -40,19 +41,16 @@ public final class NexusScreen extends Screen {
         int left = (this.width - panelWidth) / 2;
         int top = (this.height - panelHeight) / 2;
 
-        // Soft dark backdrop and main shell.
         graphics.fill(0, 0, this.width, this.height, 0x99050912);
         graphics.fill(left - 1, top - 1, left + panelWidth + 1, top + panelHeight + 1, 0xFF7652E8);
         graphics.fill(left, top, left + panelWidth, top + panelHeight, 0xFF10121D);
 
-        // Header.
         graphics.fill(left, top, left + panelWidth, top + 54, 0xFF171A2A);
         graphics.fill(left, top + 53, left + panelWidth, top + 55, 0xFF7652E8);
         graphics.text(this.font, "NEXUS", left + 20, top + 14, 0xFFFFFFFF, true);
         graphics.text(this.font, "CLIENT  /  MODULES", left + 91, top + 17, 0xFF9B91C8, false);
         graphics.text(this.font, "RIGHT SHIFT  •  CLOSE", left + panelWidth - 151, top + 19, 0xFF8D91A8, false);
 
-        // Sidebar.
         int sidebarRight = left + 126;
         graphics.fill(left, top + 55, sidebarRight, top + panelHeight, 0xFF141725);
         graphics.text(this.font, "OVERVIEW", left + 17, top + 76, 0xFFB7A7FF, false);
@@ -60,7 +58,6 @@ public final class NexusScreen extends Screen {
         graphics.text(this.font, "Settings", left + 17, top + 128, 0xFF777D96, false);
         graphics.text(this.font, "NEXUS 0.1.0", left + 17, top + panelHeight - 24, 0xFF777D96, false);
 
-        // Main module list.
         int contentLeft = sidebarRight + 18;
         graphics.text(this.font, "MODULES", contentLeft, top + 72, 0xFFFFFFFF, true);
         graphics.text(this.font, "Left-click: toggle   •   Right-click: details", contentLeft, top + 88, 0xFF858BA3, false);
@@ -91,7 +88,11 @@ public final class NexusScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        int button = event.button();
+
         int panelWidth = Math.min(520, this.width - 32);
         int panelHeight = Math.min(330, this.height - 32);
         int left = (this.width - panelWidth) / 2;
@@ -102,17 +103,17 @@ public final class NexusScreen extends Screen {
             int rowTop = top + 111 + i * 47;
             if (mouseX >= contentLeft && mouseX <= left + panelWidth - 18
                 && mouseY >= rowTop && mouseY <= rowTop + 39) {
-                if (button == 0) {
+                if (button == 1) {
                     ENABLED[i] = !ENABLED[i];
                     selectedModule = -1;
-                } else if (button == 1) {
+                } else if (button == 3) {
                     selectedModule = i;
                 }
                 return true;
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
