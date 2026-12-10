@@ -31,9 +31,9 @@ NEXUS is a standalone Fabric client-side mod for Minecraft Java Edition, with a 
 ## Engineering milestones
 
 - [ ] Pin and verify the Minecraft, Java, Fabric Loader, and mappings versions.
-- [ ] Establish the Gradle/Fabric project and package structure.
-- [ ] Implement the client entrypoint and keybind.
-- [ ] Build the Click GUI and module/settings framework.
+- [x] Establish the Gradle/Fabric project and package structure.
+- [x] Implement the client entrypoint and Right Shift keybind.
+- [ ] Build the Click GUI and module/settings framework (first visual prototype committed; module behavior/settings still pending).
 - [ ] Add the first utility modules.
 - [ ] Add automated build checks and verify a clean JAR build.
 - [ ] Test in-game before publishing a release.
@@ -44,4 +44,4 @@ The project is intended to use GPL-3.0-or-later. Preserve all third-party copyri
 
 ## Status
 
-Planning scaffold only. This repository does not yet contain a playable client or a release JAR.
+Early source scaffold with a first Click GUI prototype. It has not yet been compiled or tested in-game; no release JAR is available.
